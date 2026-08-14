@@ -1,0 +1,12 @@
+{
+  "name": "med247",
+  "version": "1.0.0",
+  "description": "Med24/7 Healthcare Platform",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx serve src/main/resources/templates"
+  },
+  "dependencies": {
+    "serve": "^14.2.1"
+  }
+}
