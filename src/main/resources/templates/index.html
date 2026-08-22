@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Med24/7 Smart Clinic — AI diagnostics, video consultations, e-pharmacy, and health tracking. Your 24/7 healthcare companion.">
     <title>Med24/7 | Smart Clinic — Your AI Health Companion</title>
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 
@@ -401,7 +401,7 @@
         .ham.on span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
         .ham.on span:nth-child(2) { opacity: 0; }
         .ham.on span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
-        
+
         .mob-menu {
             display: none;
             flex-direction: column;
@@ -728,7 +728,7 @@
         }
         .sp-info h5 { font-size: 0.95rem; font-weight: 700; margin-bottom: 2px; }
         .sp-info p { font-size: 0.75rem; color: var(--t3); margin: 0; }
-        
+
         .sym-map {
             background: var(--bg2);
             border: 1px solid var(--brd);
@@ -800,11 +800,35 @@
             z-index: 1;
             display: flex;
             gap: 16px;
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto 48px;
         }
+        .loc-sel {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid var(--brd-h);
+            border-radius: 100px;
+            padding: 18px 24px;
+            color: var(--t1);
+            font-family: var(--f);
+            outline: none;
+            transition: all var(--fast);
+            font-size: 1.05rem;
+            cursor: pointer;
+            -webkit-appearance: none;
+            appearance: none;
+            flex: 0.3;
+            min-width: 150px;
+        }
+        .loc-sel:focus {
+            border-color: var(--emerald);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+        }
+        .loc-sel option {
+            background: #0f0f15;
+            color: var(--t1);
+        }
         .loc-in {
-            flex: 1;
+            flex: 0.7;
             background: rgba(0, 0, 0, 0.6);
             border: 2px solid var(--brd-h);
             border-radius: 100px;
@@ -1780,6 +1804,7 @@
             .ham { display: flex; }
             .f-grid, .svc-grid, .nb-grid, .t-grid, .spec-grid { grid-template-columns: 1fr; }
             .search-bar { flex-direction: column; }
+            .loc-sel { flex: unset; width: 100%; }
             .btn-loc, .btn-srch { padding: 18px; justify-content: center; width: 100%; }
             .hero { padding: 80px 0 60px; }
             .h-title { font-size: 2.5rem; }
@@ -1842,7 +1867,7 @@
             <i data-lucide="siren" style="color: var(--rose); width: 36px; height: 36px;"></i> EMERGENCY
         </h3>
         <p style="color: var(--t2); margin-bottom: 32px; font-size: 1rem;">Tap to instantly dial emergency services.</p>
-        
+
         <a href="tel:112" class="sos-link" style="background: linear-gradient(135deg, #ef4444, #9f1239); box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);">
             <i data-lucide="phone-call" style="width: 22px; height: 22px;"></i> National Emergency (112)
         </a>
@@ -1852,7 +1877,7 @@
         <a href="tel:108" class="sos-link" style="background: linear-gradient(135deg, var(--emerald), #065f46); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);">
             <i data-lucide="heart-pulse" style="width: 22px; height: 22px;"></i> Free Ambulance (108)
         </a>
-        
+
         <button class="btn-close-m" onclick="closeM('sosM')">Cancel</button>
     </div>
 </div>
@@ -1864,7 +1889,7 @@
             <i data-lucide="user-plus" style="color: var(--orange); width: 28px; height: 28px;"></i> Create Account
         </h3>
         <p class="m-sub">Join Med24/7 and unlock AI diagnostics, video consults, and your secure health vault.</p>
-        
+
         <button class="btn-google" id="btnGoogle">
             <svg viewBox="0 0 24 24" width="20" height="20">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -1874,9 +1899,9 @@
             </svg> 
             Sign in with Google
         </button>
-        
+
         <div class="divider"><span>or register via email</span></div>
-        
+
         <form id="authForm" style="max-height: 350px; overflow-y: auto; padding-right: 8px;">
             <div class="fg">
                 <label class="fl">Full Name</label>
@@ -1930,7 +1955,7 @@
             <i data-lucide="calendar-check" style="color: var(--blue); width: 28px; height: 28px;"></i> Book Consultation
         </h3>
         <p class="m-sub">Schedule a video or clinic consultation with a certified specialist.</p>
-        
+
         <form id="bookForm">
             <div class="f-row">
                 <div class="fg">
@@ -2194,11 +2219,15 @@
     <div class="container">
         <div class="s-head">
             <span class="s-tag" style="color: var(--emerald); border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.1);">Geo-Health Network</span>
-            <h2 class="s-title">Locate Nearby <span class="grad" style="background: linear-gradient(135deg, var(--emerald), #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Doctors & Hospitals</span></h2>
+            <h2 class="s-title">Locate Nearby <span class="grad" style="background: linear-gradient(135deg, var(--emerald), #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Doctors & Pharmacies</span></h2>
         </div>
         <div class="map-box gc">
             <div class="map-dots"></div>
             <div class="search-bar">
+                <select id="facilityType" class="loc-sel">
+                    <option value="hospitals">🏥 Hospitals</option>
+                    <option value="pharmacies">💊 Pharmacies</option>
+                </select>
                 <input type="text" class="loc-in" id="locIn" placeholder="Enter city, area, or pin code (e.g. 110001)...">
                 <button class="btn-srch" id="btnSrch">
                     <i data-lucide="search" style="width: 18px; height: 18px;"></i> Search
@@ -2455,7 +2484,7 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // Initialize Lucide Icons securely
     const renderIcons = () => {
         if (window.lucide) {
@@ -2502,7 +2531,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <span>${msg}</span>
         `;
-        
+
         container.appendChild(toast);
         renderIcons();
 
@@ -2536,7 +2565,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===== MOBILE MENU =====
     const hamburger = document.getElementById('ham');
     const mobileMenu = document.getElementById('mobMenu');
-    
+
     if (hamburger && mobileMenu) {
         hamburger.addEventListener('click', () => {
             hamburger.classList.toggle('on');
@@ -2562,7 +2591,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===== AUTHENTICATION SYSTEM =====
     let currentUser = null;
     const storedData = localStorage.getItem('med247_user');
-    
+
     if (storedData) {
         currentUser = JSON.parse(storedData);
         setLoggedIn(currentUser.name.split(' ')[0]);
@@ -2575,7 +2604,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const ctaBtn = document.getElementById('ctaBtn');
 
         if (uNameDisplay) uNameDisplay.textContent = 'Hi, ' + firstName;
-        
+
         if (wBadge) {
             wBadge.classList.add('on');
             wBadge.innerHTML = `<i data-lucide="user-check" style="width: 14px; height: 14px; color: var(--emerald);"></i> <span style="color: #fff; font-weight: 600;">Hi, ${firstName}</span>`;
@@ -2623,13 +2652,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('btnGoogle')?.addEventListener('click', async () => {
         const btn = document.getElementById('btnGoogle');
         const originalText = btn.innerHTML;
-        
+
         btn.innerHTML = '<i data-lucide="loader" class="spin" style="width: 20px; height: 20px; color: #333;"></i> Authenticating...';
         btn.disabled = true;
         renderIcons();
 
         await new Promise(r => setTimeout(r, 1500));
-        
+
         currentUser = {
             name: 'Google User',
             email: 'user@gmail.com',
@@ -2637,12 +2666,12 @@ document.addEventListener('DOMContentLoaded', () => {
             dob: 'N/A',
             blood: 'N/A'
         };
-        
+
         localStorage.setItem('med247_user', JSON.stringify(currentUser));
         closeM('authM');
         showToast('Google Sign-In Successful!', 'success');
         setLoggedIn('User');
-        
+
         btn.innerHTML = originalText;
         btn.disabled = false;
         renderIcons();
@@ -2651,7 +2680,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Registration Form
     document.getElementById('authForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        
+
         currentUser = {
             name: document.getElementById('regName').value.trim(),
             email: document.getElementById('regEmail').value.trim(),
@@ -2662,7 +2691,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const btn = document.getElementById('regBtn');
         const originalText = btn.innerHTML;
-        
+
         btn.innerHTML = '<i data-lucide="loader" class="spin" style="width: 20px; height: 20px;"></i> Securing...';
         btn.disabled = true;
         renderIcons();
@@ -2671,11 +2700,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         localStorage.setItem('med247_user', JSON.stringify(currentUser));
         closeM('authM');
-        
+
         const firstName = currentUser.name.split(' ')[0];
         showToast(`Welcome, ${firstName}! 🎉`, 'success');
         setLoggedIn(firstName);
-        
+
         btn.innerHTML = originalText;
         btn.disabled = false;
         renderIcons();
@@ -2686,7 +2715,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.togglePw = () => {
         const pInput = document.getElementById('regPass');
         const eyeIcon = document.getElementById('pwEye');
-        
+
         if (pInput.type === 'password') {
             pInput.type = 'text';
             eyeIcon.setAttribute('data-lucide', 'eye-off');
@@ -2704,7 +2733,7 @@ document.addEventListener('DOMContentLoaded', () => {
             openM('authM');
             return;
         }
-        
+
         document.getElementById('bkName').value = currentUser.name;
         if (spec) {
             document.getElementById('bkSpec').value = spec;
@@ -2714,7 +2743,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('btnBook')?.addEventListener('click', () => openBookSpec(''));
     document.getElementById('cardSharma')?.addEventListener('click', () => openBookSpec('Cardiologist'));
-    
+
     const bkDate = document.getElementById('bkDate');
     if (bkDate) {
         bkDate.min = new Date().toISOString().split('T')[0];
@@ -2729,7 +2758,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('bookForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        
+
         if (!currentUser) {
             showToast('Please sign up to proceed', 'warn');
             closeM('bookM');
@@ -2739,7 +2768,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const btn = document.getElementById('bookBtn');
         const originalText = btn.innerHTML;
-        
+
         btn.innerHTML = '<i data-lucide="loader" class="spin" style="width: 20px; height: 20px;"></i> Processing...';
         btn.disabled = true;
         renderIcons();
@@ -2747,21 +2776,21 @@ document.addEventListener('DOMContentLoaded', () => {
         await new Promise(r => setTimeout(r, 1500));
 
         closeM('bookM');
-        
+
         const patientName = document.getElementById('bkName').value;
         const doctorSpec = document.getElementById('bkSpec').value;
         showToast(`Appointment booked for ${patientName} with ${doctorSpec}!`, 'success');
-        
+
         btn.innerHTML = originalText;
         btn.disabled = false;
         renderIcons();
         e.target.reset();
-        
+
         const fileDisp = document.getElementById('fileDisp');
         if (fileDisp) {
             fileDisp.textContent = 'Click to upload reports (.pdf, .jpg)';
         }
-        
+
         if (currentUser) {
             document.getElementById('bkName').value = currentUser.name;
         }
@@ -3093,21 +3122,21 @@ document.addEventListener('DOMContentLoaded', () => {
             openM('authM');
             return;
         }
-        
+
         const titleElement = document.getElementById('svcTitle');
         const contentElement = document.getElementById('svcContent');
-        
+
         const iconMatch = servicesList.find(s => s.id === id);
         const iconName = iconMatch ? iconMatch.i : 'box';
 
         titleElement.innerHTML = `<i data-lucide="${iconName}" style="width: 24px; height: 24px;"></i> ${svcTitlesMapping[id]}`;
-        
+
         if (svcHtmlData[id]) {
             contentElement.innerHTML = svcHtmlData[id]();
         } else {
             contentElement.innerHTML = '<p style="text-align: center; padding: 40px; color: var(--t3);">Module initializing...</p>';
         }
-        
+
         openM('svcModal');
         renderIcons();
     };
@@ -3124,12 +3153,12 @@ document.addEventListener('DOMContentLoaded', () => {
         chatOverlay.classList.add('on');
         setTimeout(() => chatInput.focus(), 300);
     }
-    
+
     function closeChat() {
         chatPanel.classList.remove('on');
         chatOverlay.classList.remove('on');
     }
-    
+
     document.getElementById('btnChat')?.addEventListener('click', openChat);
     document.getElementById('heroAI')?.addEventListener('click', openChat);
     document.getElementById('chatClose')?.addEventListener('click', closeChat);
@@ -3172,27 +3201,27 @@ document.addEventListener('DOMContentLoaded', () => {
     async function sendChat() {
         const query = chatInput.value.trim();
         if (!query) return;
-        
+
         appendMessage(query, 'user');
         chatInput.value = '';
         chatSendBtn.disabled = true;
-        
+
         const typingIndicator = document.createElement('div');
         typingIndicator.className = 'ch-msg bot';
         typingIndicator.style.background = 'transparent';
         typingIndicator.style.border = 'none';
         typingIndicator.style.boxShadow = 'none';
         typingIndicator.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
-        
+
         chatBody.appendChild(typingIndicator);
         chatBody.scrollTop = chatBody.scrollHeight;
-        
+
         // Simulate thinking time
         await new Promise(r => setTimeout(r, 1200 + Math.random() * 800));
-        
+
         typingIndicator.remove();
         appendMessage(getAIResponse(query), 'bot');
-        
+
         chatSendBtn.disabled = false;
         setTimeout(() => chatInput.focus(), 100);
     }
@@ -3216,10 +3245,14 @@ document.addEventListener('DOMContentLoaded', () => {
             showToast('Please enter a city, area, or pin code first', 'warn');
             return;
         }
+        
+        // Get the selected facility type (hospitals or pharmacies)
+        const type = document.getElementById('facilityType').value || 'hospitals';
+        
         // Properly encode the query (e.g., "110001" or "Noida") and update iframe
         const encodedQuery = encodeURIComponent(query.trim());
-        mapIframe.src = `https://maps.google.com/maps?q=hospitals+near+${encodedQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
-        showToast(`Locating hospitals near "${query.trim()}"...`, 'success');
+        mapIframe.src = `https://maps.google.com/maps?q=${type}+near+${encodedQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+        showToast(`Locating ${type} near "${query.trim()}"...`, 'success');
     }
 
     // Trigger on Search Button Click
@@ -3237,11 +3270,11 @@ document.addEventListener('DOMContentLoaded', () => {
     btnAutoLocate?.addEventListener('click', function() {
         const btn = this;
         const originalText = btn.innerHTML;
-        
+
         btn.innerHTML = '<i data-lucide="loader" class="spin" style="width: 20px; height: 20px;"></i> Locating...';
         btn.disabled = true;
         renderIcons();
-        
+
         if (!navigator.geolocation) {
             showToast('Geolocation is not supported by your browser', 'error');
             btn.innerHTML = originalText;
@@ -3254,12 +3287,14 @@ document.addEventListener('DOMContentLoaded', () => {
             (position) => {
                 const lat = position.coords.latitude;
                 const lng = position.coords.longitude;
-                mapIframe.src = `https://maps.google.com/maps?q=hospitals+near+${lat},${lng}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+                const type = document.getElementById('facilityType').value || 'hospitals';
                 
+                mapIframe.src = `https://maps.google.com/maps?q=${type}+near+${lat},${lng}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+
                 btn.innerHTML = '<i data-lucide="check-circle" style="width: 20px; height: 20px;"></i> Located!';
                 renderIcons();
-                showToast('Location synced successfully!', 'success');
-                
+                showToast(`Nearby ${type} located successfully!`, 'success');
+
                 setTimeout(() => {
                     btn.innerHTML = originalText;
                     btn.disabled = false;
@@ -3278,9 +3313,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ===== SCROLL ANIMATIONS =====
     const animatedElements = document.querySelectorAll('.f-card, .svc-card, .nb-card, .t-card, .stats-bar, .cta-card, .s-head, .map-box, .spec-chip, .sym-map');
-    
+
     animatedElements.forEach(el => el.classList.add('anim'));
-    
+
     const scrollObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry, index) => {
             if (entry.isIntersecting) {
@@ -3292,7 +3327,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-    
+
     document.querySelectorAll('.anim').forEach(el => scrollObserver.observe(el));
 
     // ===== STATS COUNTER ANIMATION =====
@@ -3304,21 +3339,21 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }, { threshold: 0.5 });
-    
+
     document.querySelectorAll('.st-num[data-t]').forEach(el => statsObserver.observe(el));
-    
+
     function animateCounter(element) {
         const target = parseFloat(element.getAttribute('data-t'));
         const decimals = parseInt(element.getAttribute('data-dec') || '0');
         const duration = 2500;
         const start = performance.now();
-        
+
         function update(currentTime) {
             const progress = Math.min((currentTime - start) / duration, 1);
             // Ease out quartic
             const ease = 1 - Math.pow(1 - progress, 4);
             const currentVal = ease * target;
-            
+
             if (target >= 1000) {
                 element.textContent = currentVal >= 1000 ? Math.floor(currentVal / 1000) + 'K' : Math.floor(currentVal);
             } else if (decimals > 0) {
@@ -3326,7 +3361,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 element.textContent = Math.floor(currentVal);
             }
-            
+
             if (progress < 1) {
                 requestAnimationFrame(update);
             }
@@ -3338,20 +3373,20 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
         const navbar = document.getElementById('navbar');
         const backToTopBtn = document.getElementById('btt');
-        
+
         if (window.scrollY > 50) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
         }
-        
+
         if (window.scrollY > 600) {
             backToTopBtn.classList.add('show');
         } else {
             backToTopBtn.classList.remove('show');
         }
     }, { passive: true });
-    
+
     document.getElementById('btt')?.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
@@ -3364,13 +3399,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const y = e.clientY - rect.top;
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
-            
+
             const rotateX = ((y - centerY) / centerY) * -4;
             const rotateY = ((x - centerX) / centerX) * 4;
-            
+
             card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
         });
-        
+
         card.addEventListener('mouseleave', () => {
             card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
         });
@@ -3384,7 +3419,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const y = e.clientY - rect.top;
             card.style.background = `radial-gradient(400px circle at ${x}px ${y}px, rgba(255, 255, 255, 0.04), transparent), var(--card)`;
         });
-        
+
         card.addEventListener('mouseleave', () => {
             card.style.background = '';
         });
